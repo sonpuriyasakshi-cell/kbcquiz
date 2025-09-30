@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KBC Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #222;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .quiz-container {
+      background: #333;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #ffd700;
+    }
+    .question {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .option {
+      background: #444;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .option:hover {
+      background: #555;
+    }
+    .correct {
+      background: green !important;
+      color: #fff;
+    }
+    .wrong {
+      background: red !important;
+      color: #fff;
+    }
+    #nextBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #ffd700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #nextBtn:hover {
+      background: #e6c200;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>🎉 KBC Quiz 🎉</h1>
+    <div id="quizBox">
+      <div class="question" id="question">Question will appear here</div>
+      <div class="options">
+        <div class="option" onclick="checkAnswer(0)" id="opt0"></div>
+        <div class="option" onclick="checkAnswer(1)" id="opt1"></div>
+        <div class="option" onclick="checkAnswer(2)" id="opt2"></div>
+        <div class="option" onclick="checkAnswer(3)" id="opt3"></div>
+      </div>
+      <button id="nextBtn" onclick="nextQuestion()">Next</button>
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Who is known as the Father of the Nation in India?",
+        options: ["Mahatma Gandhi", "Jawaharlal Nehru", "Sardar Patel", "B. R. Ambedkar"],
+        answer: 0
+      },
+      {
+        question: "What is the capital of France?",
+        options: ["Berlin", "Madrid", "Paris", "Rome"],
+        answer: 2
+      },
+      {
+        question: "Which is the largest planet in our Solar System?",
+        options: ["Earth", "Jupiter", "Mars", "Saturn"],
+        answer: 1
+      },
+      {
+        question: "Who wrote the Ramayana?",
+        options: ["Valmiki", "Tulsidas", "Veda Vyasa", "Kalidasa"],
+        answer: 0
+      },
+      {
+        question: "What is the national animal of India?",
+        options: ["Lion", "Elephant", "Tiger", "Peacock"],
+        answer: 2
+      },
+      {
+        question: "Which gas is essential for breathing?",
+        options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
+        answer: 1
+      },
+      {
+        question: "Who was the first President of India?",
+        options: ["Dr. Rajendra Prasad", "Jawaharlal Nehru", "S. Radhakrishnan", "Mahatma Gandhi"],
+        answer: 0
+      },
+      {
+        question: "Which is the smallest prime number?",
+        options: ["1", "2", "3", "5"],
+        answer: 1
+      },
+      {
+        question: "Which device is used to measure temperature?",
+        options: ["Barometer", "Hygrometer", "Thermometer", "Anemometer"],
+        answer: 2
+      },
+      {
+        question: "What is the currency of Japan?",
+        options: ["Yen", "Won", "Dollar", "Peso"],
+        answer: 0
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+      answered = false;
+      document.getElementById("result").textContent = "";
+      let q = quizData[currentQ];
+      document.getElementById("question").textContent = (currentQ+1) + ". " + q.question;
+      for (let i = 0; i < 4; i++) {
+        let opt = document.getElementById("opt"+i);
+        opt.textContent = q.options[i];
+        opt.className = "option";
+      }
+    }
+
+    function checkAnswer(selected) {
+      if (answered) return;
+      answered = true;
+      let q = quizData[currentQ];
+      if (selected === q.answer) {
+        document.getElementById("opt"+selected).classList.add("correct");
+        document.getElementById("result").textContent = "✅ Correct!";
+        score++;
+      } else {
+        document.getElementById("opt"+selected).classList.add("wrong");
+        document.getElementById("opt"+q.answer).classList.add("correct");
+        document.getElementById("result").textContent = "❌ Wrong!";
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQ < quizData.length - 1) {
+        currentQ++;
+        loadQuestion();
+      } else {
+        document.getElementById("quizBox").innerHTML =
+          `<h2>🎉 Quiz Completed! 🎉</h2>
+           <p>Your Score: ${score} / ${quizData.length}</p>`;
+      }
+    }
+
+    // Load first question
+    loadQuestion();
+  </script>
+</body>
+</html>
